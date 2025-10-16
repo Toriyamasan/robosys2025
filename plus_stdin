@@ -1,8 +1,15 @@
 #!/home/ryougasan21/anaconda3/bin/python3
+#!/usr/bin/python3
 import sys
-   
-ans = 0.0
+
+ans = 0
 for line in sys.stdin:
-    ans += float(line)
-     
+    try:
+        # 1. 最初に整数(int)として変換を試みる
+        ans += int(line)  
+    except ValueError:
+        # 2. 失敗した場合（ValueErrorが発生した場合）、floatとして変換し直す
+        ans += float(line)
+
+# 3. try/exceptブロックから抜けた後、最終的な結果を出力する
 print(ans)
